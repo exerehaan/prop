@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Rida</title>
+<meta name="claude:search" content="A small proposal page for Rida from Rehaan. Tap yes and flowers bloom across a rose-toned page with blooming flowers.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#fbe3e6;--ink:#4a1527;--pink:#a8264c;--on:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2e0f1f;--ink:#fde8ea;--pink:#ff9bb3;--on:#2e0f1f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2e0f1f;--ink:#fde8ea;--pink:#ff9bb3;--on:#2e0f1f}
+*{box-sizing:inherit;margin:0}
+html{height:100%}
+body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 1.15rem/1.6 Fraunces,Georgia,serif;display:grid;place-items:center;text-align:center;padding:24px;overflow-x:hidden}
+main{max-width:30rem}
+.big{font-size:4rem;line-height:1.2}
+h1{font-size:2.4rem;line-height:1.15;font-weight:600;margin:12px 0 20px}
+button{font:600 1.1rem Fraunces,Georgia,serif;border-radius:99px;padding:12px 26px;margin:24px 6px 0;cursor:pointer;border:2px solid var(--pink);background:none;color:var(--ink)}
+button.yes{background:var(--pink);color:var(--on)}
+.f{position:fixed;pointer-events:none;animation:bloom 1s both}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.f{animation:none}}
+</style>
+</head>
+<body>
+<main aria-live="polite">
+  <div class="big" id="art">🌷</div>
+  <h1 id="title">Rida, will you be my girlfriend?</h1>
+  <p id="text">Somewhere along the way, you became the first person I want to tell things to. The good news, the bad days, the silly little things that don’t matter to anyone else, somehow they all feel like they’re meant for you. I admire how you keep going, even when it isn’t easy, and it makes me want to be better too. With you, I don’t have to try to be someone else. I can’t promise every day will be perfect, or that I’ll always say the right thing. But I can promise I’ll show up for you, listen to you, and stand by you. I want to celebrate your wins, sit with you through the hard parts, and choose you on the ordinary days as much as the special ones.</p>
+  <div id="btns">
+    <button class="yes" id="yes">Yes</button>
+  </div>
+  <p style="margin-top:24px">Rehaan :)</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('yes').onclick=()=>{
+  $('art').textContent='💐';
+  $('title').textContent='So, it’s us now';
+  $('text').textContent='I don’t think I can put into words how happy I am right now. Thank you for trusting me with your heart. I’ll be patient with it and take care of it. Here’s to long talks, small surprises, silly fights that end in laughing, and growing together one day at a time. This is just our first page, and I can’t wait to write the rest with you.';
+  $('btns').remove();
+  for(let i=0;i<36;i++){
+    const f=document.createElement('span');
+    f.className='f';
+    f.textContent=['🌸','🌼','🌷','🌺'][i%4];
+    const side=i%2?Math.random()*12:82+Math.random()*12;
+    f.style.cssText=`left:${side}%;top:${Math.random()*95}%;font-size:${1+Math.random()*1.5}rem;animation-delay:${i*40}ms`;
+    document.body.appendChild(f);
+  }
+};
+</script>
+</body>
+</html>
